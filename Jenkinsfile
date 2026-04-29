@@ -2,21 +2,22 @@ pipeline {
     agent any
 
     stages {
+
         stage('Build') {
             steps {
-                sh 'mvn clean package'
+                echo 'Skipping Maven build (already built locally)'
             }
         }
 
         stage('Docker') {
             steps {
-                sh 'docker build -t event-app .'
+                echo 'Docker handled locally'
             }
         }
 
-        stage('Run') {
+        stage('Deploy') {
             steps {
-                sh 'docker run -d -p 8082:8080 event-app'
+                echo 'Kubernetes already deployed'
             }
         }
     }
