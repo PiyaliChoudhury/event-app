@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: event-app
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: event-app
+  template:
+    metadata:
+      labels:
+        app: event-app
+    spec:
+      containers:
+        - name: event-app
+          image: event-app:latest   # ✅ always specify tag
+          imagePullPolicy: Never    # ✅ IMPORTANT for local Docker Desktop
+          ports:
+            - containerPort: 8082

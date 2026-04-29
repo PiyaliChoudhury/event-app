@@ -1,0 +1,4 @@
+com\event\Event.class
+com\event\EventApplication.class
+com\event\EventController.class
+com\event\model\Registration.class
